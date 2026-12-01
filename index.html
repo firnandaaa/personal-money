@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f0c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kantong">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Kantong</title>
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn" data-action="prev-month" aria-label="Bulan sebelumnya">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+    <h1 id="monthLabel"></h1>
+    <button class="icon-btn" data-action="next-month" aria-label="Bulan berikutnya">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </header>
+
+  <main id="view"></main>
+
+  <nav class="tabbar" aria-label="Menu utama">
+    <button data-tab="ringkasan">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-9M12 20V4M19 20v-6"/></svg>
+      <span>Ringkasan</span>
+    </button>
+    <button data-tab="anggaran">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>
+      <span>Anggaran</span>
+    </button>
+    <button data-tab="tracker">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 11h16"/></svg>
+      <span>Tracker</span>
+    </button>
+  </nav>
+
+  <div id="sheet" class="sheet" hidden>
+    <div class="backdrop" data-action="close"></div>
+    <form id="sheetForm" class="panel" role="dialog" aria-modal="true"></form>
+  </div>
+
+  <p id="toast" class="toast" role="status" aria-live="polite"></p>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
